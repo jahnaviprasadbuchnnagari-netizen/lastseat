@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LastSeat — Last Minute Bus & Movie Offers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="animated-bg"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">🎟️ LastSeat</a>
+
+      <div class="header-actions">
+        <button id="enableAlerts" class="button glow">🔔 Enable Alerts</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1 class="hero-title">
+        Empty Seats?<br />
+        <span class="gradient-text">Big Last-Minute Discounts.</span>
+      </h1>
+
+      <p class="hero-text">
+        Get instant pop-ups when buses or movie shows near you have empty seats.
+        Discounts from <strong>20% to 80%</strong>.
+      </p>
+
+      <div class="controls">
+        <button id="findOffers" class="button big">📍 Find Nearby Offers</button>
+
+        <select id="typeFilter" class="select">
+          <option value="all">All Offers</option>
+          <option value="Bus">Bus Only</option>
+          <option value="Movie">Movies Only</option>
+        </select>
+
+        <select id="radius" class="select">
+          <option value="1">Within 1 km</option>
+          <option value="2" selected>Within 2 km</option>
+          <option value="3">Within 3 km</option>
+        </select>
+      </div>
+
+      <p id="locationStatus" class="status">Click “Find Nearby Offers” to begin.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span id="totalOffers">0</span>
+        <p>Live Offers</p>
+      </div>
+
+      <div class="stat-card">
+        <span id="totalEmptySeats">0</span>
+        <p>Empty Seats</p>
+      </div>
+
+      <div class="stat-card">
+        <span id="highestDiscount">0%</span>
+        <p>Highest Discount</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">🔥 Live Last-Minute Offers</h2>
+      <div id="offers" class="offers"></div>
+    </section>
+
+    <section id="seatSection" class="seat-section hidden">
+      <h2 id="seatTitle">Select Your Seats</h2>
+      <p id="seatInfo"></p>
+
+      <div id="seatMap" class="seat-map"></div>
+
+      <div class="seat-summary">
+        <p>Selected seats: <strong id="selectedSeats">0</strong></p>
+        <p>Total: <strong id="totalPrice">₹0</strong></p>
+        <button id="confirmBooking" class="button big">Confirm Booking</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> LastSeat. Demo booking website.</p>
+  </footer>
+
+  <!-- Last-minute offer pop-up -->
+  <div id="offerPopup" class="popup hidden">
+    <div class="popup-card">
+      <button id="closePopup" class="popup-close">✕</button>
+
+      <div class="popup-icon">🔥</div>
+      <h3>Last-Minute Offer</h3>
+
+      <div id="popupDetails" class="popup-details"></div>
+
+      <div class="discount-bar">
+        <div id="discountFill" class="discount-fill"></div>
+      </div>
+
+      <div class="popup-actions">
+        <button id="bookNow" class="button">Book Now</button>
+        <button id="maybeLater" class="button secondary">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking success pop-up -->
+  <div id="successPopup" class="popup hidden">
+    <div class="popup-card success">
+      <div class="popup-icon">🎉</div>
+      <h3>Booking Confirmed!</h3>
+      <p id="successDetails"></p>
+      <button id="closeSuccess" class="button">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
